@@ -4,7 +4,10 @@ import argparse
 import os
 import sys
 import fitz  # PyMuPDF
+from dotenv import load_dotenv
 from openai import OpenAI
+
+load_dotenv()
 
 client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY", "not-needed"),
@@ -28,7 +31,7 @@ def extract_text_from_pdf(pdf_path: str) -> str:
 def clean_text_with_llm(text: str, output_file) -> None:
     """Clean text using OpenAI LLM API and stream the output to a file."""
     try:
-        response = client.chat.completions.create(model="qwen2.5-7b-instruct-1m",
+        response = client.chat.completions.create(model=os.getenv("OPENAI_MODEL", "qwen2.5-7b-instruct-1m"),
         messages=[
             {"role": "system", "content": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."},
             {"role": "user", "content": f"Clean the given text and give cleaned and fixed verbatim of the text extracted from a PDF.\n\n------------PDF EXTRACTED TEXT BEGINS------------{text}\n\n------------PDF EXTRACTED TEXT ENDS------------"}

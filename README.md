@@ -35,18 +35,19 @@ PdfCleaner reads its endpoint settings from two environment variables:
 | ----------------- | ----------------------------- | --------------------------------------------- |
 | `OPENAI_API_KEY`  | `not-needed`                  | API key. Local servers usually ignore it.     |
 | `OPENAI_BASE_URL` | `http://127.0.0.1:9740/v1`    | Base URL of the OpenAI-compatible endpoint.   |
+| `OPENAI_MODEL`    | `qwen2.5-7b-instruct-1m`      | Model to request from the endpoint.           |
 
-Copy `.env.example` to `.env` and adjust as needed, or export the variables in
-your shell:
+Copy `.env.example` to `.env` and adjust as needed (it is loaded automatically),
+or export the variables in your shell:
 
 ```bash
 export OPENAI_BASE_URL="http://127.0.0.1:11434/v1"   # e.g. Ollama
 export OPENAI_API_KEY="not-needed"
+export OPENAI_MODEL="qwen2.5-coder:7b"               # a model you have pulled
 ```
 
 If you use a local server such as Ollama or LM Studio, start it and make sure
-the model named in `pdf_cleaner.py` (`qwen2.5-7b-instruct-1m`) is available, or
-change that name to a model you have pulled.
+the configured `OPENAI_MODEL` is available there.
 
 ## Usage
 
